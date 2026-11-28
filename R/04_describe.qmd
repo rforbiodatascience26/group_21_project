@@ -75,10 +75,43 @@ The same graph would have been obtained with the all_genes_augmented table (beca
 This distribution shows that the controls are less numerous than the other subtypes which was expected because there are only 3 controls. 
 Among the breast cancer subtypes, luminal A (24 samples) and B (23 samples) are the most represented while HER2-enriched is less represented (12 samples). This imbalance should be kept in mind for further analysis as small groups make comparisons less reliable. 
 
-### 
+### Distribution of protein expression values
+
+The expression values of the proteins in the final dataset are log2 ratios relative to a reference sample. 
+
+First, we need to put all the proteins into the same column and all the log2 ratio in another column so we can then plot their distribution.
+
+```{r}
+expression_all <- all_genes_augmented |> 
+  # remove those two columns from pivot_longer because we don't want them to move 
+  pivot_longer(cols = -c(patient_id, `PAM50 mRNA`),
+               names_to = "protein",
+               values_to = "log2_ratio")
+
+head(expression_all)
+```
+```{r}
+expression <- ggplot(expression_all, 
+                     aes(x = log2_ratio)) +
+  geom_density(fill = "blue", alpha = 0.4) +
+  labs(x = "Expression level (log2 ratio)",
+       y = "Density") +
+  theme_minimal()
+
+expression
+```
+
+```{r}
+quantile(expression_all$log2_ratio, c(0.025, 0.975))
+```
+
+The expression values are centered around 0 with most values (95%) between -3.3 and 2.7. This distribution is roughly symmetric so no additional transformation seems necessary for further analysis.
 
 
-For me we should remove the description starting from the raw data to the cleaning step. 
+
+
+
+I think we should remove the description starting from the raw data to the cleaning step. 
 It should be in the previous files at each step. 
 This file is used to describe the final datasets!
 
@@ -154,9 +187,6 @@ ggplot(protein_counts, aes(x = n_proteins)) +
 
 Filtering proteins for NA's in expression level, XX proteins were discarded. The final number of proteins in the data is XX
 
-```{r}
-head()
-```
 
 STOP (to here)
 
