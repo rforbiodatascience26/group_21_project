@@ -91,14 +91,14 @@ expression_all <- all_genes_augmented |>
 head(expression_all)
 ```
 ```{r}
-expression <- ggplot(expression_all, 
+distribution_all <- ggplot(expression_all, 
                      aes(x = log2_ratio)) +
   geom_density(fill = "blue", alpha = 0.4) +
   labs(x = "Expression level (log2 ratio)",
        y = "Density") +
   theme_minimal()
 
-expression
+distribution_all
 ```
 
 ```{r}
@@ -106,6 +106,51 @@ quantile(expression_all$log2_ratio, c(0.025, 0.975))
 ```
 
 The expression values are centered around 0 with most values (95%) between -3.3 and 2.7. This distribution is roughly symmetric so no additional transformation seems necessary for further analysis.
+
+### PAM50 protein expression
+
+Focus on the PAM50 protein expression values to see if the distribution is also centered around 0. 
+
+```{r}
+expression_PAM50 <- pam50_augmented |> 
+  pivot_longer(-c(patient_id, `PAM50 mRNA`),
+               names_to ="protein",
+               values_to = "log2_ratio")
+
+head(expression_PAM50)
+```
+```{r}
+distribution_PAM50 <- ggplot(expression_PAM50,
+                             aes(x = log2_ratio)) + 
+  geom_density(fill ="red", alpha = 0.4) + 
+  labs(x = "Expression level (log2 ratio)",
+       y = "Density") + 
+  theme_minimal()
+
+distribution_PAM50
+```
+
+```{r}
+quantile(expression_PAM50$log2_ratio, c(0.025, 0.975))
+```
+
+Focusing on the PAM50 proteins, the expression values are also symmetric and mainly centered slightly below 0, but with a wider spread than for the whole proteome (because most values are between -6.5 and 4.2 compared to -3.3 and 2.7 for all proteins). This result was expected because the PAM50 proteins were selected for their differences between breast cancer subtypes. The distribution is slightly skewed towards negative values, but no additional transformation seems necessary for further analysis. 
+
+### Missing values = I don't know if we should 
+
+Check that there are no more NA as they were removed in the clean file. 
+
+```{r}
+sum(is.na(pam50_augmented))
+sum(is.na(all_genes_augmented))
+```
+
+No NA found as it was expected (02_clean.qmd).
+
+
+
+
+
 
 
 
