@@ -37,20 +37,28 @@ head(pam50_augmented)
 head(all_genes_augmented)
 ```
 
-We will keep those two dataset for the analysis. 
+We will keep those two datasets for the analysis. 
 - pam50_augmented = expression of the PAM50 proteins only for all patients and 3 control samples
 - all_genes_augmented = expression of the whole proteome for all patients and 3 control samples (same number of patients but more proteins)
 
-Both datasets have one row per patient and one column per protein of interest plus the PAM50
-mRNA subtype at the end (controls are labelled as "control").
+Both datasets have one row per sample (patients + controls) and one column per protein of interest plus the PAM50 mRNA subtype at the end (controls are labelled as "control").
 Duplicate samples were merged by their mean and NA values were removed (02_clean.qmd).
 
 ### Clinical Characteristics 
 
-The clinical dataset contains several variables per patient such as Gender, ER, PR and HER2 status. The 3 control samples have no clinical data they were consequently removed (cleaned.qmd). 
+The clinical dataset contains several variables per patient such as Gender, ER, PR and HER2 status. The 3 control samples have no clinical data, they were removed because of the missing values (cleaned.qmd). 
 As a result, only the PAM50 mRNA subtype is retained because it is the variable of interest in our study.
 
 ### PAM 50 proteins present in the dataset
+
+The number of PAM50 proteins present in the dataset corresponds at the number of columns minus 2 (because we need to remove: patient_id and PAM50 mRNA)
+
+```{r}
+nb_pam50 <- ncol(pam50_augmented) - 2
+nb_pam50
+```
+
+26 proteins have been conserved in the pam50_augmented file.
 
 ### PAM50 subtypes
 
@@ -188,7 +196,7 @@ Indeed, the heatmap shows the "hidden" informations of the boxplot: individual P
 Some proteins have a much lower expression in some subtypes than others. 
 Luminal A and B have pretty similar profile as they are really close. 
 
-### Missing values = I don't know if we should 
+### Missing values = I don't know if we should leave it (as already explained in the clean file just a test to show it here)
 
 Check that there are no more NA as they were removed in the clean file. 
 
@@ -199,7 +207,20 @@ sum(is.na(all_genes_augmented))
 
 No NA found as it was expected (02_clean.qmd).
 
-### Remove section?
+### Summary 
+
+These two datasets are used to see if the PAM50 proteins are accurate to determine the breast cancer subtypes. 
+The final datasets contain 80 samples (77 patients and 3 controls) with 26 PAM50 proteins in the pam50_augmented table.
+The subtypes are unbalanced (HER2-enriched is a smaller group) which make the results less reliable. 
+The median expression of the PAM50 proteins coming from the boxplot shows similarity between the subtypes.
+However, the heatmap suggests that proteins expression level varies regarding the different subtypes. 
+These observations will be used for further investigation (in 05_analysis.qmd), where we use k-means clustering to compare how well the PAM50 proteins and the rest of the proteome recover the known subtypes, and PCA to find the main source of variability between samples and the proteins that contribute most to it.
+
+
+
+
+
+### Remove the whole section?
 
 I think we should remove the description starting from the raw data to the cleaning step. 
 It should be in the previous files at each step. 
