@@ -8,6 +8,8 @@ editor: visual
 
 ### Load packages
 
+Load packages needed for the description of the final datasets. 
+
 ```{r}
 library(tidyverse)
 ```
@@ -19,36 +21,61 @@ Load the clean data coming from the augment file.
 ```{r}
 data_path = "../data/"
 
-dat_pam50 <- read_tsv(str_c(data_path, 
+pam50_augmented <- read_tsv(str_c(data_path, 
                             "03_dat_augment_pam50_filtered.tsv"))
 
-dat_all <- read_tsv(str_c(data_path, 
+all_genes_augmented <- read_tsv(str_c(data_path, 
                           "03_dat_augment_all_genes.tsv"))
 ```
 
 ### Overview of the two datasets
 
-Visualization of the two clean datasets we are working with.
+Quick visualization of the two clean datasets we are working with.
 
 ```{r}
-head(dat_pam50)
-head(dat_all)
+head(pam50_augmented)
+head(all_genes_augmented)
 ```
 
 We will keep those two dataset for the analysis. 
-- dat_pam50 = expression of the PAM50 proteins only for all patients and 3 control samples
-- dat_all = expression of the whole proteome for all patients and 3 control samples 
+- pam50_augmented = expression of the PAM50 proteins only for all patients and 3 control samples
+- all_genes_augmented = expression of the whole proteome for all patients and 3 control samples (same number of patients but more proteins)
 
-Both dataset have one row per patient and one colomn per protein of interest plus the PAM50
+Both datasets have one row per patient and one column per protein of interest plus the PAM50
 mRNA subtype at the end (controls are labelled as "control").
 Duplicate samples were merged by their mean and NA values were removed (02_clean.qmd).
 
 ### Clinical Characteristics 
 
+The clinical dataset contains several variables per patient such as Gender, ER, PR and HER2 status. The 3 control samples have no clinical data they were consequently removed (cleaned.qmd). 
+As a result, only the PAM50 mRNA subtype is retained because it is the variable of interest in our study.
 
+### PAM50 subtypes
 
+Our study focuses on how well PAM50 classification agrees with protein expression in each subtype of breast cancer. The samples fall into the following groups:
+- Basal-like
+- HER2-enriched
+- Luminal A
+- Luminal B
+And control which is not a subtype but control samples without PAM50 classification. 
 
+```{r}
+subtypes <- ggplot(data = pam50_augmented, 
+                   mapping = aes(x = `PAM50 mRNA`)) + 
+  geom_bar() + 
+  labs( x = "PAM50 subtype",
+        y = "Number of samples") + 
+  theme_minimal()
 
+subtypes
+```
+
+The same graph would have been obtained with the all_genes_augmented table (because only the number of proteins changes not the number of patients).
+
+This distribution shows that the controls are less numerous than the other subtypes which was expected because there are only 3 controls. 
+Among the breast cancer subtypes, luminal A (24 samples) and B (23 samples) are the most represented while HER2-enriched is less represented (12 samples). This imbalance should be kept in mind for further analysis as small groups make comparisons less reliable. 
+
+### 
 
 
 For me we should remove the description starting from the raw data to the cleaning step. 
