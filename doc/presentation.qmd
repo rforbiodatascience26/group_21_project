@@ -28,6 +28,12 @@ The data consists of 3 parts:
  - Clinical data for the breast cancer patients
 
  - list of PAM50 reference genes for breast cancer subtype classification
+
+ 
+Source:
+
+https://www.kaggle.com/datasets/piotrgrabo/breastcancerproteomes
+
 :::
 
 ::: {.column width="60%"}
