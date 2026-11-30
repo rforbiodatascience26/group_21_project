@@ -1,0 +1,130 @@
+---
+title: "Group 21 project presentation"
+author: "Student ID: s264037 - GitHub Username: EmilSommerBennetzen2,
+Student ID: s206178 - GitHub Username: BerB,
+Student ID: s261697 - GitHub Username: mahuizg,
+Student ID: s261782 - GitHub Username: mathilde-picard,
+Student ID: s264038 - GitHub Username: tokiboggle"
+format: revealjs
+---
+
+## slide 1
+:::: {.columns}
+
+::: {.column width="40%"}
+write your text here
+:::
+
+::: {.column width="60%"}
+![](write path to plot(s) here)
+:::
+
+::::
+## slide 2
+:::: {.columns}
+
+::: {.column width="40%"}
+write your text here
+:::
+
+::: {.column width="60%"}
+![](write path to plot(s) here)
+:::
+
+::::
+## slide 3
+:::: {.columns}
+
+::: {.column width="40%"}
+write your text here
+:::
+
+::: {.column width="60%"}
+![](write path to plot(s) here)
+:::
+
+::::
+## slide 4
+:::: {.columns}
+
+::: {.column width="40%"}
+write your text here
+:::
+
+::: {.column width="60%"}
+![](write path to plot(s) here)
+:::
+
+::::
+## slide 5
+:::: {.columns}
+
+::: {.column width="40%"}
+write your text here
+:::
+
+::: {.column width="60%"}
+![](write path to plot(s) here)
+:::
+
+::::
+## slide 6
+:::: {.columns}
+
+::: {.column width="40%"}
+write your text here
+:::
+
+::: {.column width="60%"}
+![](write path to plot(s) here)
+:::
+
+::::
+## slide 7
+:::: {.columns}
+
+::: {.column width="40%"}
+write your text here
+:::
+
+::: {.column width="60%"}
+![](write path to plot(s) here)
+:::
+
+::::
+## slide 8
+:::: {.columns}
+
+::: {.column width="40%"}
+write your text here
+:::
+
+::: {.column width="60%"}
+![](write path to plot(s) here)
+:::
+
+::::
+## slide 9
+:::: {.columns}
+
+::: {.column width="40%"}
+write your text here
+:::
+
+::: {.column width="60%"}
+![](write path to plot(s) here)
+:::
+
+::::
+## slide 10
+:::: {.columns}
+
+::: {.column width="40%"}
+write your text here
+:::
+
+::: {.column width="60%"}
+![](write path to plot(s) here)
+:::
+
+::::
