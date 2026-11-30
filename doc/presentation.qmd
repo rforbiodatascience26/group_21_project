@@ -1,139 +1,167 @@
 ---
 title: "Group 21 project presentation"
-author:
-  - name: "s264037"
-    affiliation: "GitHub: EmilSommerBennetzen2"
-  - name: "s206178"
-    affiliation: "GitHub: BerB"
-  - name: "s261697"
-    affiliation: "GitHub: mahuizg"
-  - name: "s261782"
-    affiliation: "GitHub: mathilde-picard"
-  - name: "s264038"
-    affiliation: "GitHub: tokiboggle"
+author: "Student ID: s264037 - GitHub Username: EmilSommerBennetzen2\nStudent ID: s206178 - GitHub Username: BerB\nStudent ID: s261697 - GitHub Username: mahuizg\nStudent ID: s261782 - GitHub Username: mathilde-picard\nStudent ID: s264038 - GitHub Username: tokiboggle"
 format:
   revealjs:
-    theme: minimal
+    theme: simple
+    smaller: true
 ---
 
-## Our dataset
+## slide 1
+:::: {.columns}
 
-::::: columns
 ::: {.column width="40%"}
 write your text here
 :::
 
 ::: {.column width="60%"}
-![](../results/nature18003.png){height="140%"}
-:::
-:::::
-
-## Our dataset
-
-::::: columns
-::: {.column width="40%"}
-3 parts:
- - Proteomes of 77 breast cancer patients
- - Clinical data 
+![](../results/plot_x.png)
 :::
 
-::: {.column width="60%"}
-![](write%20path%20to%20plot(s)%20here)
-:::
-:::::
+::::
+## slide 2
+:::: {.columns}
 
-## slide 3
-
-::::: columns
 ::: {.column width="40%"}
 write your text here
 :::
 
 ::: {.column width="60%"}
-![](write%20path%20to%20plot(s)%20here)
+![](write path to plot(s) here)
 :::
-:::::
 
+::::
+## Data Cleaning
+
+::: {style="font-size: 70%;"}
+
+### Steps for cleaning the data
+
+- Investigating correlation between duplicates
+- Handling duplicates by taking mean (80 → 77 samples)
+
+::: {style="font-size: 100%;"}
+```{r, echo=FALSE, message=FALSE}
+library(tidyverse)
+read_rds("../results/02_duplicates_correlation_matrix.rds") |>
+  knitr::kable(digits = 2)
+```
+:::
+
+:::
 ## slide 4
+:::: {.columns}
 
-::::: columns
 ::: {.column width="40%"}
 write your text here
 :::
 
 ::: {.column width="60%"}
-![](write%20path%20to%20plot(s)%20here)
+![](write path to plot(s) here)
 :::
-:::::
 
+::::
 ## slide 5
+:::: {.columns}
 
-::::: columns
 ::: {.column width="40%"}
-PAM50 subtypes: - Basal-like - HER2-enriched - Luminal A - Luminal B And controls
+PAM50 subtypes:
+- Basal-like 
+- HER2-enriched 
+- Luminal A 
+- Luminal B 
+And controls
 :::
 
 ::: {.column width="60%"}
-![](write%20path%20to%20plot(s)%20here)
+![](../results/results1_distribution_PAM50.png)
 :::
-:::::
 
+::::
 ## slide 6
+:::: {.columns}
 
-::::: columns
 ::: {.column width="40%"}
 Expression of PAM50 proteins by subtype
 :::
 
 ::: {.column width="60%"}
-![](write%20path%20to%20plot(s)%20here)
+![](../results/results1_distribution.png)
+
+![](../results/results1_heatmap_pam50.png)
 :::
-:::::
+::::
 
-## slide 7
+## Basal-like tumors separate along PC2
 
-::::: columns
-::: {.column width="40%"}
-write your text here
+:::: {.columns}
+
+::: {.column width="38%"}
+- Basal-like tumours separate; the others overlap in a continuum
+- PC1 (10.7%) and PC2 (7.9%)
+- **FOXA1** has one of the largest PC2 loadings (negative sign)
+- FOXA1 is a luminal marker, which may contribute to their separation
+
+::: {style="font-size: 0.6em;"}
+```{r}
+#| echo: false
+library(tidyverse)
+read_tsv("../results/results2_top_pc2.tsv", show_col_types = FALSE) |>
+  slice_head(n = 6) |>
+  select(gene_symbol, value) |>
+  mutate(value = round(value, 2)) |>
+  knitr::kable(col.names = c("Gene", "PC2 loading"))
+```
+:::
 :::
 
-::: {.column width="60%"}
-![](write%20path%20to%20plot(s)%20here)
-:::
-:::::
-
-## slide 8
-
-::::: columns
-::: {.column width="40%"}
-write your text here
+::: {.column width="62%"}
+![](../results/results2_pca.png){width=100%}
 :::
 
-::: {.column width="60%"}
-![](write%20path%20to%20plot(s)%20here)
+::::
+
+## Basal-like is the best recovered subtype
+
+- Basal-like tumours are again the best recovered subtype
+- 17/18 fall in one cluster with the PAM50 proteins
+- 13/18 fall in one cluster without them
+- HER2-enriched and luminal subtypes are mixed in both
+
+:::: {.columns}
+
+::: {.column width="50%"}
+![](../results/results3_kmeans_pam50.png){width=100%}
 :::
-:::::
+
+::: {.column width="50%"}
+![](../results/results3_kmeans_nopam50.png){width=100%}
+:::
+
+::::
+
 
 ## slide 9
+:::: {.columns}
 
-::::: columns
 ::: {.column width="40%"}
 write your text here
 :::
 
 ::: {.column width="60%"}
-![](write%20path%20to%20plot(s)%20here)
+![](write path to plot(s) here)
 :::
-:::::
 
+::::
 ## slide 10
+:::: {.columns}
 
-::::: columns
 ::: {.column width="40%"}
 write your text here
 :::
 
 ::: {.column width="60%"}
-![](write%20path%20to%20plot(s)%20here)
+![](write path to plot(s) here)
 :::
-:::::
+
+::::
