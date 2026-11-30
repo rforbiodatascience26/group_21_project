@@ -17,30 +17,40 @@ format:
     smaller: true
 ---
 
-## slide 1
+## Our data
 :::: {.columns}
 
 ::: {.column width="40%"}
-write your text here
+The data consists of 3 parts:
+
+ - 77 proteomes of breast cancer patients as well as 3 control samples
+
+ - Clinical data for the breast cancer patients
+
+ - list of PAM50 reference genes for breast cancer subtype classification
 :::
 
 ::: {.column width="60%"}
-![](../results/plot_x.png)
+![](../results/nature18003.png){height="200%"}
 :::
 
 ::::
-## slide 2
-:::: {.columns}
+## Our data
+The data consists of 3 parts:
 
-::: {.column width="40%"}
-write your text here
-:::
+ - 77 proteomes of breast cancer patients as well as 3 control samples
 
-::: {.column width="60%"}
-![](write path to plot(s) here)
-:::
+ - Clinical data for the breast cancer patients
 
-::::
+ - list of PAM50 reference genes for breast cancer subtype classification
+
+
+Study aim:
+
+Breast cancer subtype classification - PAM50 mRNA vs proteomic data
+
+Can breast cancer subtypes be better classified by protein expression profiles than PAM50 mRNA expression profiles?
+
 ## Data Cleaning
 
 ::: {style="font-size: 70%;"}
