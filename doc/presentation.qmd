@@ -68,7 +68,7 @@ And controls
 :::
 
 ::: {.column width="60%"}
-![](results/results1_distribution_PAM50.png)
+![](../results/results1_distribution_PAM50.png)
 :::
 
 ::::
@@ -80,9 +80,9 @@ Expression of PAM50 proteins by subtype
 :::
 
 ::: {.column width="60%"}
-![](results/results1_distribution.png)
+![](../results/results1_distribution.png)
 
-![](results/results1_heatmap_pam50.png)
+![](../results/results1_heatmap_pam50.png)
 :::
 
 ::::
