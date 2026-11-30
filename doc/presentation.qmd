@@ -84,42 +84,57 @@ Expression of PAM50 proteins by subtype
 
 ![](../results/results1_heatmap_pam50.png)
 :::
-
 ::::
-## Basal-like tumors separate along PC2{.smaller}
+
+## Basal-like tumors separate along PC2
+
 :::: {.columns}
 
-::: {.column width="25%%"}
-- Basal-like tumours separate. The others overlap in a continuum.
-- PC1 (10.7%) and PC2 (7.9%). 
-- FOXA1 has one of the largest PC2 loadings, with a negative sign. 
+::: {.column width="38%"}
+- Basal-like tumours separate; the others overlap in a continuum
+- PC1 (10.7%) and PC2 (7.9%)
+- **FOXA1** has one of the largest PC2 loadings (negative sign)
 - FOXA1 is a luminal marker, which may contribute to their separation
+
+::: {style="font-size: 0.6em;"}
+```{r}
+#| echo: false
+library(tidyverse)
+read_tsv("../results/results2_top_pc2.tsv", show_col_types = FALSE) |>
+  slice_head(n = 6) |>
+  select(gene_symbol, value) |>
+  mutate(value = round(value, 2)) |>
+  knitr::kable(col.names = c("Gene", "PC2 loading"))
+```
+:::
 :::
 
-::: {.column width="40%%"}
-![](../results/results2_pca.png)
-![](../results/results2_top_pc2.tsv)
+::: {.column width="62%"}
+![](../results/results2_pca.png){width=100%}
 :::
-
 
 ::::
-## Basal-like is the best recovered subtype
-:::: {.columns}
 
-::: {.column width="40%"}
+## Basal-like is the best recovered subtype
+
 - Basal-like tumours are again the best recovered subtype
 - 17/18 fall in one cluster with the PAM50 proteins
 - 13/18 fall in one cluster without them
-- HER2-enriched and luminal subtypes are mixed in both. 
+- HER2-enriched and luminal subtypes are mixed in both
+
+:::: {.columns}
+
+::: {.column width="50%"}
+![](../results/results3_kmeans_pam50.png){width=100%}
 :::
 
-::: {.column width="60%"}
-![](../results/results3_kmeans_pam50.png)
-
-![](../results/results3_kmeans_nopam50.png)
+::: {.column width="50%"}
+![](../results/results3_kmeans_nopam50.png){width=100%}
 :::
 
 ::::
+
+
 ## slide 9
 :::: {.columns}
 
