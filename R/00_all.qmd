@@ -12,7 +12,7 @@ library(tidyverse)
 
 ### Run project
 
-```{r}
+```{r, message=FALSE}
 # Create results folder
 output_dir <- "../results"
 if (!dir.exists(output_dir))
