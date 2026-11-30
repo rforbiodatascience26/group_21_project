@@ -70,6 +70,10 @@ subtypes <- ggplot(data = pam50_augmented,
   theme_minimal()
 
 subtypes
+ggsave("../results/results1_subtypes.png",
+       plot = subtypes,
+       width = 8,
+       height = 5)
 ```
 
 The same graph would have been obtained with the all_genes_augmented table (because only the number of proteins changes not the number of patients).
@@ -101,6 +105,10 @@ distribution_all <- ggplot(expression_all,
   theme_minimal()
 
 distribution_all
+ggsave("../results/results1_distribution.png",
+       plot = distribution_all,
+       width = 8,
+       height = 5)
 ```
 
 ```{r}
@@ -131,6 +139,7 @@ distribution_PAM50 <- ggplot(expression_PAM50,
   theme_minimal()
 
 distribution_PAM50
+ggsave("../results/results1_distribution_PAM50.png", plot = distribution_PAM50, width = 7, height = 5)
 ```
 
 ```{r}
@@ -155,6 +164,7 @@ level_expression_subtype <- ggplot(expression_PAM50,
   theme(legend.position = "none")
 
 level_expression_subtype
+ggsave("../results/results1_level_expression_subtype.png", plot = level_expression_subtype, width = 7, height = 5)
 ```
 
 The median expression level of PAM50 proteins is quite similar across the four breast cancer subtypes. However, this does not mean that individually some of the PAM50 proteins are not more expressed in some subtypes than other.
@@ -182,6 +192,7 @@ heatmap_pam50 <- ggplot(heatmap_data,
   theme_minimal()
 
 heatmap_pam50
+ggsave("../results/results1_heatmap_pam50.png", plot = heatmap_pam50, width = 7, height = 5)
 ```
 
 Indeed, the heat map shows the "hidden" information of the box plot: individual PAM50 proteins clearly differ between the different subtypes. Some proteins have a much lower expression in some subtypes than others. Luminal A and B have pretty similar profile as they are really close.
