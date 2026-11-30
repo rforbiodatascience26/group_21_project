@@ -26,3 +26,10 @@ files |> walk(
   quarto::quarto_render,
   quarto_args = c("--output-dir", output_dir))
 ```
+
+### Render presentation
+
+```{r}
+quarto::quarto_render("../doc/presentation.qmd", 
+                      quarto_args = c("--output-dir", "."))
+```
