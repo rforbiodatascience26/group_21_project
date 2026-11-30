@@ -92,6 +92,8 @@ tibble(
   knitr::kable()
 ```
 
+:::
+
 ## PAM50 subtypes
 
 ::::: columns
@@ -171,27 +173,36 @@ read_tsv("../results/results2_top_pc2.tsv", show_col_types = FALSE) |>
 ::::
 
 
-## slide 9
+## PAM50 proteins give purer clusters than random sets
+
 :::: {.columns}
 
 ::: {.column width="40%"}
-write your text here
+```{r}
+#| echo: false
+library(tidyverse)
+purity_pam50 <- read_tsv("../results/results4_purity_pam50.tsv",
+                         show_col_types = FALSE) |>
+  pull(purity_pam50)
+p_empirical <- read_tsv("../results/results4_p_empirical.tsv",
+                        show_col_types = FALSE) |>
+  pull(p_empirical)
+```
+
+- Cluster purity with PAM50 is `r round(purity_pam50, 2)`
+- `r p_empirical * 100` of 100 random sets of the same size reached it
+- So the advantage is not just set size
 :::
 
 ::: {.column width="60%"}
-![](write path to plot(s) here)
+![](../results/results4_purity.png){width=100%}
 :::
 
 ::::
-## slide 10
-:::: {.columns}
+## Discussion
 
-::: {.column width="40%"}
-write your text here
-:::
-
-::: {.column width="60%"}
-![](write path to plot(s) here)
-:::
-
-::::
+- Basal-like tumours separate best, along PC2 and in k-means (17/18 with PAM50 vs 13/18 without)
+- FOXA1, a luminal marker, loads opposite to basal-like on PC2
+- PAM50 purity beats all 100 random sets of the same size, so it is not just set size
+- This confirms the PAM50 design rather than discovering something new
+- Limitations: moderate separation, mostly basal-like; few patients
