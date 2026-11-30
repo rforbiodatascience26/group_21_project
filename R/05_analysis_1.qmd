@@ -80,6 +80,8 @@ extract_label <- function (pca_n){
 
 pc1_label <- extract_label(1)
 pc2_label <- extract_label(2)
+write_tsv(x = pc_var,
+          file = "../results/results2_pc_variance.tsv")
 
 ```
 
@@ -97,7 +99,7 @@ pca_scores <- pca_res |>
          starts_with("PC"))
 
 
-pca_scores |> 
+pca_scatter <- pca_scores |> 
   ggplot(aes(x=PC1, y=PC2, color = subtype)) +
   geom_point(size=3, alpha=0.8) +
   labs(title = "PCA of breast tumors proteomes", 
@@ -105,6 +107,12 @@ pca_scores |>
        y = pc2_label, 
        color ="PAM50 subtype") +
   theme_minimal()
+pca_scatter
+
+ggsave("../results/results2_pca.png",
+       plot = pca_scatter,
+       width = 8,
+       height = 5)
 ```
 
 ### Proteins with gene names that pull basal-like tumors to the top of the plot.
@@ -112,7 +120,7 @@ pca_scores |>
 After having observed the scatterplot, we notice that in two dimensions, the patients with basal-like breast cancer separate on the top of the plot. Meanwhile, the rest of the patients sit in a continuum. Now we will see which proteins (with their gene names) have a greater magnitude in principal component 2. We are only focusing on PC2, because it's precisely in that direction where basal-like tumors spread, and we want to figure what is separating that subtype from the other three.
 
 ```{r}
-gene_names <- read_csv("../data/_raw/77_cancer_proteomes_CPTAC_itraq.csv",
+gene_names <- read_tsv("../data/01_dat_load_proteomes.tsv",
                        show_col_types=FALSE) |> 
   select(RefSeq_accession_number, gene_symbol, gene_name) |> 
   distinct()
@@ -125,6 +133,8 @@ top_pc2 <- pca_res |>
   select(column, gene_symbol, gene_name, value)
 
 top_pc2
+write_tsv(x = top_pc2,
+          file = "../results/results2_top_pc2.tsv")
 ```
 
 A very interesting remark is that, proteins with large-magnitude PC2 loadings included FOXA1. This is a characteristic transcription factor found in luminal breast cancer, with less presence in basal-like tumors (Kumar, et al., 2021). This is consistent with the separation of basal-like tumors along this axis.
@@ -175,17 +185,25 @@ pca_kmeans <- pca_scores |>
 ### Subtype counts per cluster for the two approaches
 
 ```{r}
-pca_kmeans |> 
+counts_pam50 <- pca_kmeans |> 
   count(subtype, cluster_pam50) |> 
   pivot_wider(names_from = cluster_pam50,
               values_from = n,
               values_fill = 0)
+counts_pam50
 
-pca_kmeans |> 
+write_tsv(x = counts_pam50,
+          file = "../results/results3_counts_pam50.tsv")
+
+counts_nopam50 <- pca_kmeans |> 
   count(subtype, cluster_nopam50) |> 
   pivot_wider(names_from = cluster_nopam50,
               values_from = n,
               values_fill=0)
+counts_nopam50
+
+write_tsv(x = counts_nopam50,
+          file = "../results/results3_counts_nopam50.tsv")
 
 ```
 
@@ -193,7 +211,7 @@ pca_kmeans |>
 
 ```{r, warning=FALSE}
 #Clusters from the PAM50 proteins
-pca_kmeans |> 
+km_pam50_plot <- pca_kmeans |> 
   ggplot(aes(x=PC1, y=PC2, color = cluster_pam50, shape=subtype)) +
   geom_point(size=3, alpha = 0.8) +
   stat_ellipse(aes(group=cluster_pam50)) +
@@ -203,11 +221,17 @@ pca_kmeans |>
        color = "K-means (PAM50 proteins)",
        shape = "PAM50 subtype") +
   theme_minimal()
+km_pam50_plot
+
+ggsave("../results/results3_kmeans_pam50.png",
+       plot = km_pam50_plot,
+       width = 8,
+       height = 5)
 ```
 
 ```{r, warning=FALSE}
 #Clusters for the rest of the proteome minus the PAM50 proteins
-pca_kmeans |> 
+km_nopam50_plot <- pca_kmeans |> 
   ggplot(aes(x=PC1, y=PC2, color = cluster_nopam50, shape=subtype)) +
   geom_point(size=3, alpha = 0.8) +
   stat_ellipse(aes(group = cluster_nopam50)) +
@@ -217,6 +241,12 @@ pca_kmeans |>
        color = "K-means (without PAM50)",
        shape = "PAM50 subtype") +
   theme_minimal()
+km_nopam50_plot
+
+ggsave("../results/results3_kmeans_nopam50.png",
+       plot = km_nopam50_plot,
+       width = 8,
+       height = 5)
 ```
 
 So far, the PAM50 proteins appear to separate basal-like tumors more cleanly than when carrying out k-means without these proteins. The counts reveal that 17 of 18 basal like samples fall in a single cluster versus 13 of 18 without PAM50; however, HER2-enriched and luminal samples are consistently mixed across clusters in both cases. It is important to distinguish that the PAM50 set contains a few protein, whereas the rest of the proteome has thousands, so the difference could be due to set size and not to the PAM50 proteins themselves.
@@ -280,6 +310,8 @@ random_scores <- tibble(rep = 1:100) |>  #the process is repeated 100 times
 ```{r}
 purity_pam50 <- cluster_purity(subtypes, pull(pca_kmeans, cluster_pam50)) 
 purity_pam50
+write_tsv(x = tibble(purity_pam50 = purity_pam50),
+          file = "../results/results4_purity_pam50.tsv")
 ```
 
 ### Empirical p-value
@@ -287,8 +319,12 @@ purity_pam50
 We'll calculate it as the mean of the amount of times our random samples (without PAM50) had a purity higher or equal to that of the clusters in which PAM50 proteins were used.
 
 ```{r}
-random_scores |> 
+empirical_p <- random_scores |> 
   summarise(p_empirical = mean(purity >= purity_pam50 ))
+empirical_p
+
+write_tsv(x = empirical_p,
+          file = "../results/results4_p_empirical.tsv")
 ```
 
 ### Histogram plot comparing purity distributions vs. PAM50 purity score
@@ -296,7 +332,7 @@ random_scores |>
 Fianlly, we can create a histogram to see how the purity score of the 100 random set of proteins is distributed in comparison to the PAM50 set purity score!
 
 ```{r}
-random_scores |> 
+purity_hist <- random_scores |> 
   ggplot(aes(x=purity))+
   geom_histogram(bins=20) +
   geom_vline(xintercept = purity_pam50, linetype = "dashed") +
@@ -304,6 +340,12 @@ random_scores |>
        x = "Purity score", 
        y = "Count") +
   theme_minimal()
+purity_hist
+
+ggsave("../results/results4_purity.png",
+       plot = purity_hist,
+       width = 8,
+       height = 5)
 ```
 
 As observed, none of the 100 random sets reached the purity of the PAM50 proteins. This is backed up by an empirical p-value \< 0.01, which suggests that the advantage of the PAM50 proteins is not explaines by the set size alone.
