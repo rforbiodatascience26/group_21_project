@@ -34,7 +34,7 @@ write your text here
 ::: {.column width="40%"}
 3 parts:
  - Proteomes of 77 breast cancer patients
- - Clinical data for 
+ - Clinical data 
 :::
 
 ::: {.column width="60%"}
