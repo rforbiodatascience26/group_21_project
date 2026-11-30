@@ -15,7 +15,6 @@ Student ID:  s264038 - GitHub Username:  tokiboggle
 ## Packages 
 To reproduce this analysis, you need the following R packages:
 - tidyverse
-- curl 
 - broom
 - patchwork
 - factoextra
@@ -32,8 +31,8 @@ The cleaned and tidied data can be found in the 02_clean.qmd file.
 Run the quarto documents in this order:
 - '01_load.qmd' = Loads the raw data from Kaggle
 - '02_clean.qmd' = clean and tidy the raw data before further analysis 
-- '03_augment.qmd' = 
-- '04_describe.qmd' = 
+- '03_augment.qmd' = create the breast cancer subtypes for controls  
+- '04_describe.qmd' = describe the two datasets and their protein expression
 - '05_analysis.qmd' = carries out a Principal Component Analysis (PCA), K-Means clustering for subtypes(with and without the PAM50 proteins), and computes the discriminant analysis for each subset. 
 
 ## Project Ouputs 

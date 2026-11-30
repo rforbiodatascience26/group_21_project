@@ -4,7 +4,7 @@ format: html
 editor: visual
 ---
 
-```{r}
+```{r, message=FALSE}
 library("tidyverse")
 library("broom")
 ```
@@ -136,9 +136,9 @@ Now, we will carry out k-means clustering (with and without PAM50) to understand
 ### Slight preprocessing to split the protein columns (with and without PAM50).
 
 ```{r}
-pam50_ids <- read_csv("../data/_raw/PAM50_proteins.csv",
-                      show_col_types=FALSE) |> 
-  pull(RefSeqProteinID)
+pam50_ids <- pam50_augmented |> 
+  select(matches("^[NXY]P_")) |> 
+  names()
 
 pam50_only <- pca_wide |> 
   select(any_of(pam50_ids))
@@ -191,7 +191,7 @@ pca_kmeans |>
 
 ### Cluster plots with and without PAM50
 
-```{r}
+```{r, warning=FALSE}
 #Clusters from the PAM50 proteins
 pca_kmeans |> 
   ggplot(aes(x=PC1, y=PC2, color = cluster_pam50, shape=subtype)) +
@@ -205,7 +205,7 @@ pca_kmeans |>
   theme_minimal()
 ```
 
-```{r}
+```{r, warning=FALSE}
 #Clusters for the rest of the proteome minus the PAM50 proteins
 pca_kmeans |> 
   ggplot(aes(x=PC1, y=PC2, color = cluster_nopam50, shape=subtype)) +
@@ -324,5 +324,5 @@ Of course, this is not a discovery per se, since PAM50 proteins were selected to
 
 - GeeksForGeeks. (2026). *Principal Component Analysis with R Programming.* Retrieved from: <https://www.geeksforgeeks.org/r-language/principal-component-analysis-with-r-programming/>
 - GeeksForGeeks. (2025). *K-Means Clustering in R Programming.* Retrieved from: <https://www.geeksforgeeks.org/r-language/k-means-clustering-in-r-programming/>
-- Kumar, U., Ardasheva, A., Mahmud, Z., et al. (2021). *FOXA1 is a determinant of drug resistance in breast cancer cells.* Breast Cancer Research and Treatment, 186, 317–326. [https://doi.org/10.1007/s10549-020-06068-5 ](https://link.springer.com/article/10.1007/s10549-020-06068-5)
+- Kumar, U., Ardasheva, A., Mahmud, Z., et al. (2021). *FOXA1 is a determinant of drug resistance in breast cancer cells.* Breast Cancer Research and Treatment, 186, 317–326. [https://doi.org/10.1007/s10549-020-06068-5](https://link.springer.com/article/10.1007/s10549-020-06068-5)
 - Thieu. (2021). *Purity Score (PuS).* Permetrics. Retrieved from: <https://permetrics.readthedocs.io/v2.0.0/pages/clustering/PuS.html>
