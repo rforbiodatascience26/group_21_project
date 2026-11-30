@@ -188,7 +188,7 @@ head(pam50_filtered_without_NA)
 #### From whole proteome set
 
 ```{r}
-all_genes_without_NA <- all_proteomes_clinical |> 
+all_genes_without_NA <- all_genes_clinical |> 
   select(-(where(anyNA) & !starts_with("PAM50")))
 
 head(all_genes_without_NA)
@@ -200,6 +200,6 @@ head(all_genes_without_NA)
 write_tsv(x = pam50_filtered_without_NA, 
           file = str_c(data_path, "02_dat_clean_pam50_filtered.tsv"))
 
-write_tsv(x = all_proteomes_without_NA, 
+write_tsv(x = all_genes_without_NA, 
           file = str_c(data_path, "02_dat_clean_all_genes.tsv"))
 ```
