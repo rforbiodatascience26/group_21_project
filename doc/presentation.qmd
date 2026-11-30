@@ -13,131 +13,125 @@ author:
     affiliation: "GitHub: tokiboggle"
 format:
   revealjs:
-    theme: dark
+    theme: minimal
 ---
 
 ## slide 1
-:::: {.columns}
 
+::::: columns
 ::: {.column width="40%"}
 write your text here
 :::
 
 ::: {.column width="60%"}
-![](../results/plot_x.png)
+![](../results/nature18003.png){height="140%"}
 :::
+:::::
 
-::::
 ## slide 2
-:::: {.columns}
 
+::::: columns
 ::: {.column width="40%"}
 write your text here
 :::
 
 ::: {.column width="60%"}
-![](write path to plot(s) here)
+![](write%20path%20to%20plot(s)%20here)
 :::
+:::::
 
-::::
 ## slide 3
-:::: {.columns}
 
+::::: columns
 ::: {.column width="40%"}
 write your text here
 :::
 
 ::: {.column width="60%"}
-![](write path to plot(s) here)
+![](write%20path%20to%20plot(s)%20here)
 :::
+:::::
 
-::::
 ## slide 4
-:::: {.columns}
 
+::::: columns
 ::: {.column width="40%"}
 write your text here
 :::
 
 ::: {.column width="60%"}
-![](write path to plot(s) here)
+![](write%20path%20to%20plot(s)%20here)
 :::
+:::::
 
-::::
 ## slide 5
-:::: {.columns}
 
+::::: columns
 ::: {.column width="40%"}
-PAM50 subtypes:
-- Basal-like 
-- HER2-enriched 
-- Luminal A 
-- Luminal B 
-And controls 
+PAM50 subtypes: - Basal-like - HER2-enriched - Luminal A - Luminal B And controls
 :::
 
 ::: {.column width="60%"}
-![](write path to plot(s) here)
+![](write%20path%20to%20plot(s)%20here)
 :::
+:::::
 
-::::
 ## slide 6
-:::: {.columns}
 
+::::: columns
 ::: {.column width="40%"}
 Expression of PAM50 proteins by subtype
 :::
 
 ::: {.column width="60%"}
-![](write path to plot(s) here)
+![](write%20path%20to%20plot(s)%20here)
 :::
+:::::
 
-::::
 ## slide 7
-:::: {.columns}
 
+::::: columns
 ::: {.column width="40%"}
 write your text here
 :::
 
 ::: {.column width="60%"}
-![](write path to plot(s) here)
+![](write%20path%20to%20plot(s)%20here)
 :::
+:::::
 
-::::
 ## slide 8
-:::: {.columns}
 
+::::: columns
 ::: {.column width="40%"}
 write your text here
 :::
 
 ::: {.column width="60%"}
-![](write path to plot(s) here)
+![](write%20path%20to%20plot(s)%20here)
 :::
+:::::
 
-::::
 ## slide 9
-:::: {.columns}
 
+::::: columns
 ::: {.column width="40%"}
 write your text here
 :::
 
 ::: {.column width="60%"}
-![](write path to plot(s) here)
+![](write%20path%20to%20plot(s)%20here)
 :::
+:::::
 
-::::
 ## slide 10
-:::: {.columns}
 
+::::: columns
 ::: {.column width="40%"}
 write your text here
 :::
 
 ::: {.column width="60%"}
-![](write path to plot(s) here)
+![](write%20path%20to%20plot(s)%20here)
 :::
-
-::::
+:::::
