@@ -59,11 +59,16 @@ write your text here
 :::: {.columns}
 
 ::: {.column width="40%"}
-write your text here
+PAM50 subtypes:
+- Basal-like 
+- HER2-enriched 
+- Luminal A 
+- Luminal B 
+And controls
 :::
 
 ::: {.column width="60%"}
-![](write path to plot(s) here)
+![](results/results1_distribution_PAM50.png)
 :::
 
 ::::
@@ -71,11 +76,13 @@ write your text here
 :::: {.columns}
 
 ::: {.column width="40%"}
-write your text here
+Expression of PAM50 proteins by subtype
 :::
 
 ::: {.column width="60%"}
-![](write path to plot(s) here)
+![](results/results1_distribution.png)
+
+![](results/results1_heatmap_pam50.png)
 :::
 
 ::::
