@@ -6,7 +6,7 @@ editor: visual
 
 ### Load packages
 
-```{r}
+```{r, message = FALSE, warning = FALSE}
 library(tidyverse)
 source("99_my_transpose.R")
 ```
@@ -17,11 +17,14 @@ source("99_my_transpose.R")
 # Load datasets into environment
 data_path = "../data/"
 
-pam50 <- read_tsv(str_c(data_path, "01_dat_load_pam50.tsv"),
-                           show_col_types = FALSE)
-proteomes  <- read_tsv(str_c(data_path, "01_dat_load_proteomes.tsv"),
+pam50 <- read_tsv(str_c(data_path,
+                        "01_dat_load_pam50.tsv"),
+                  show_col_types = FALSE)
+proteomes  <- read_tsv(str_c(data_path,
+                             "01_dat_load_proteomes.tsv"),
                        show_col_types = FALSE)
-clinical <- read_tsv(str_c(data_path, "01_dat_load_clinical.tsv"),
+clinical <- read_tsv(str_c(data_path,
+                           "01_dat_load_clinical.tsv"),
                      show_col_types = FALSE)
 ```
 
@@ -72,13 +75,14 @@ proteomes_dupmean <- proteomes |>
   
   # Changeing patient id's to get a shared column with the pam50 dataset
   mutate(patient_id = if_else(str_ends(patient_id, "TCGA"),
-                              # Change the order of the patient_id so TCGA is first and the other substring after
+                              # Get patient ID's on TCGA-patient form
                               str_c("TCGA-", str_sub(patient_id, 1, 7)),
                               patient_id)) |> 
 
-  # Locating duplicates for all the transcripts by grouping using the accession number and the patient_id. 
+  # Locating duplicate transcripts by grouping by accession number and the patient_id. 
   group_by(RefSeq_accession_number, patient_id) |> 
-  # Calculate the average log2_ratio for all the groups (duplicates). If one of the replicate contains NA use the other value
+  
+  # Calculate the average log2_ratio for all the groups (duplicates).
   summarise(log2_ratio = mean(log2_ratio, na.rm = TRUE),
             .groups = "drop") |> 
   
@@ -91,6 +95,10 @@ proteomes_dupmean <- proteomes |>
 ```{r}
 proteomes_dupmean
 ```
+
+### Merge data
+
+For the sake of implementing a function, we will clean two data sets in parallel. One with all proteins, and one with only proteins annotated in the PAM50 reference list. Another approach could have been to do all the data wrangling once, then just extract the PAM50 proteins at the end.
 
 ### Renaming columns of the PAM50 file before merging
 
@@ -106,8 +114,6 @@ In order to filter the proteomic dataset down to only the PAM50 gene reference l
 pam50 <- pam50 |>
   rename(RefSeq_accession_number = RefSeqProteinID)
 ```
-
-### Merge data
 
 #### Proteomes for only PAM50 genes
 
@@ -133,15 +139,20 @@ proteomes_dupmean_transposed <- my_transpose(proteomes_dupmean)
 head(proteomes_dupmean_transposed)
 ```
 
-We can now join by the common column 'patient_id', called 'Complete TCGA ID' in the clinical dataset:
+We will join on a common column:
 
 ```{r}
-final_dataset_all_genes <- left_join(proteomes_dupmean_transposed,
+clinical <- clinical |> 
+  rename(patient_id = `Complete TCGA ID`)
+```
+
+```{r}
+all_proteomes_clinical <- left_join(proteomes_dupmean_transposed,
                                      clinical,
-                                     by = c("patient_id" = "Complete TCGA ID")
+                                     by = "patient_id"
                                      )
 
-head(final_dataset_all_genes)
+head(all_proteomes_clinical)
 ```
 
 #### PAM50 filtered proteomes merged with clinical data
@@ -155,24 +166,20 @@ head(proteomes_pam50_transposed)
 left_join(), creating NA's in all clinical data columns for Control samples.
 
 ```{r}
-final_pam50_filtered <- left_join(proteomes_pam50_transposed,
+proteomes_pam50_clinical <- left_join(proteomes_pam50_transposed,
                                   clinical,
-                                  by = c("patient_id" = "Complete TCGA ID")
+                                  by = "patient_id"
                                   )
 
-head(final_pam50_filtered)
+head(proteomes_pam50_clinical)
 ```
 
 ### Removing NA's
 
-```{r}
-final_pam50_filtered
-```
-
 #### From PAM50 set
 
 ```{r}
-pam50_filtered_without_NA <- final_pam50_filtered |> 
+pam50_filtered_without_NA <- proteomes_pam50_clinical |> 
   select(-(where(anyNA) & !starts_with("PAM50")))
 
 head(pam50_filtered_without_NA)
@@ -181,20 +188,18 @@ head(pam50_filtered_without_NA)
 #### From whole proteome set
 
 ```{r}
-all_genes_without_NA <- final_dataset_all_genes |> 
+all_proteomes_without_NA <- all_proteomes_clinical |> 
   select(-(where(anyNA) & !starts_with("PAM50")))
 
-head(all_genes_without_NA)
+head(all_proteomes_without_NA)
 ```
 
 ### Save the final tibbles as tsv files in the data folder
 
 ```{r}
 write_tsv(x = pam50_filtered_without_NA, 
-          file = str_c(data_path, "02_dat_clean_pam50_filtered_without_NA.tsv"))
-```
+          file = str_c(data_path, "02_dat_clean_pam50_filtered.tsv"))
 
-```{r}
-write_tsv(x = all_genes_without_NA, 
-          file = str_c(data_path, "02_dat_clean_all_genes_without_NA.tsv"))
+write_tsv(x = all_proteomes_without_NA, 
+          file = str_c(data_path, "02_dat_clean_all_proteomes.tsv"))
 ```
