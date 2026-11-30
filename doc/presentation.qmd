@@ -16,7 +16,7 @@ format:
     theme: minimal
 ---
 
-## slide 1
+## Our dataset
 
 ::::: columns
 ::: {.column width="40%"}
@@ -28,11 +28,13 @@ write your text here
 :::
 :::::
 
-## slide 2
+## Our dataset
 
 ::::: columns
 ::: {.column width="40%"}
-write your text here
+3 parts:
+ - Proteomes of 77 breast cancer patients
+ - Clinical data for 
 :::
 
 ::: {.column width="60%"}
