@@ -17,7 +17,8 @@ To reproduce this analysis, you need the following R packages:
 - tidyverse
 - curl 
 - broom
-- patchwork 
+- patchwork
+- factoextra
 
 ## Data source
 Data is automatically retrieved when 01_load.qmd is run and retrieved from Kaggle (https://www.kaggle.com/datasets/piotrgrabo/breastcancerproteomes/)
@@ -45,5 +46,8 @@ The '.gitignore' contains the 'data' which should not be uploaded to GitHub.
 Mertins, P., Mani, D., Ruggles, K. et al. "Proteogenomics connects somatic mutations to signalling in breast cancer. Nature 534, 55–62 (2016)"
 https://doi.org/10.1038/nature18003
 
-## AI credits 
+## AI declaration 
+We used Claude (Opus 5.5) and Perplexity. Claude was used for initial brainstorming to explore topics before searching for a dataset; identifying and understanding errors encountered throughout the development of our code (without generating code); and conceptual understanding for the interpretation of the analysis (though it is important to mention that every claim the AI made was fact-checked by us afterwards independently and with Perplexity); writing the script for the slides, given that this was not a topic covered in class. Perplexity was used to further understand and interpret the results in the analysis with reliable sources; as mentioned earlier, Perplexity was also used for us to find reliable sources to fact-check any information suggested by Claude. 
+The use of AI influenced our navigation through unfamiliar concepts and allowed us to resolve technical difficulties more efficiently, as well as to communicate our findings with the right words. They supported our learning process and allowed us to explore aspects of the analysis beyond what we were taught in class. Nevertheless, the interpretation of the results, the validation of the methods, and all final decisions regarding the project’s content and conclusions remained our responsibility. 
+
 
