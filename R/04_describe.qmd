@@ -71,7 +71,8 @@ Our study focuses on how well PAM50 classification agrees with protein expressio
 
 ```{r}
 subtypes <- ggplot(data = pam50_augmented, 
-                   mapping = aes(x = `PAM50 mRNA`)) + 
+                   mapping = aes(x = `PAM50 mRNA`, 
+                                 fill = `PAM50 mRNA`)) + 
   geom_bar() + 
   labs( x = "PAM50 subtype",
         y = "Number of samples") + 
