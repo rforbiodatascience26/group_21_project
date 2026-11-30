@@ -35,10 +35,10 @@ write your text here
 
 ::: {style="font-size: 70%;"}
 
-### Steps for cleaning the data
+### Initial steps for cleaning
 
 - Investigating correlation between duplicates
-- Handling duplicates by taking mean (80 → 77 samples)
+- Handling duplicates by taking mean (83 → 80 samples)
 
 ::: {style="font-size: 100%;"}
 ```{r, echo=FALSE, message=FALSE}
@@ -49,18 +49,31 @@ read_rds("../results/02_duplicates_correlation_matrix.rds") |>
 :::
 
 :::
-## slide 4
-:::: {.columns}
+## Data Cleaning {.smaller}
 
-::: {.column width="40%"}
-write your text here
-:::
+### Further steps
 
-::: {.column width="60%"}
-![](write path to plot(s) here)
-:::
+- Create shared column to join the data: Sample IDs → TCGA patient IDs (used in clinical data)
+- Extract PAM50 filtered data set using the reference genes dataset and inner join
+- Adds clinical data to both datasets using left join (to keep controls)
+- Handling missing values (removed)
+- Augmenting missing subtypes (control) for controls
 
-::::
+```{r, echo=FALSE, message=FALSE}
+library(tidyverse)
+
+all_genes <- read_tsv("../data/03_dat_augment_all_genes.tsv",
+                      show_col_types = FALSE)
+pam50     <- read_tsv("../data/03_dat_augment_pam50_filtered.tsv",
+                      show_col_types = FALSE)
+
+tibble(
+  Dataset = c("Proteome", "PAM50 filtered Proteome"),
+  Rows    = c(nrow(all_genes), nrow(pam50)),
+  Columns = c(ncol(all_genes), ncol(pam50))
+) |>
+  knitr::kable()
+```
 
 ## PAM50 subtypes
 
