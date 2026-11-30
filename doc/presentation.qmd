@@ -15,6 +15,8 @@ format:
   revealjs:
     theme: simple
     smaller: true
+    slide-number: true
+    embed-resources: true
 ---
 
 ## Our data
@@ -66,9 +68,14 @@ Can breast cancer subtypes be better classified by protein expression profiles t
 - Investigating correlation between duplicates
 - Handling duplicates by taking mean (83 → 80 samples)
 
-![](../results/cleaning_pipeline.png){width="100%"}
+```{r, echo=FALSE, message=FALSE}
+library(tidyverse)
+read_rds("../results/02_duplicates_correlation_matrix.rds") |>
+  knitr::kable(digits = 2)
+```
 
-### Further steps
+:::
+## Further steps
 
 - Create shared column to join the data: Sample IDs → TCGA patient IDs (used in clinical data)
 - Extract PAM50 filtered data set using the reference genes dataset and inner join
@@ -76,23 +83,7 @@ Can breast cancer subtypes be better classified by protein expression profiles t
 - Handling missing values (removed)
 - Augmenting missing subtypes (control) for controls
 
-```{r, echo=FALSE, message=FALSE}
-library(tidyverse)
-
-all_genes <- read_tsv("../data/03_dat_augment_all_genes.tsv",
-                      show_col_types = FALSE)
-pam50     <- read_tsv("../data/03_dat_augment_pam50_filtered.tsv",
-                      show_col_types = FALSE)
-
-tibble(
-  Dataset = c("Proteome", "PAM50 filtered Proteome"),
-  Rows    = c(nrow(all_genes), nrow(pam50)),
-  Columns = c(ncol(all_genes), ncol(pam50))
-) |>
-  knitr::kable()
-```
-
-:::
+![](../results/cleaning_pipeline.png){width="100%"}
 
 ## PAM50 subtypes
 
