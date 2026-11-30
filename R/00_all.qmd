@@ -4,6 +4,12 @@ format: html
 editor: visual
 ---
 
+### Load packages
+
+```{r}
+library(tidyverse)
+```
+
 ### Run project
 
 ```{r}
