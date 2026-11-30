@@ -66,16 +66,7 @@ Can breast cancer subtypes be better classified by protein expression profiles t
 - Investigating correlation between duplicates
 - Handling duplicates by taking mean (83 → 80 samples)
 
-::: {style="font-size: 100%;"}
-```{r, echo=FALSE, message=FALSE}
-library(tidyverse)
-read_rds("../results/02_duplicates_correlation_matrix.rds") |>
-  knitr::kable(digits = 2)
-```
-:::
-
-:::
-## Data Cleaning {.smaller}
+![](../results/cleaning_pipeline.png){width="100%"}
 
 ### Further steps
 
