@@ -17,7 +17,8 @@ To reproduce this analysis, you need the following R packages:
 - tidyverse
 - curl 
 - broom
-- patchwork 
+- patchwork
+- factoextra
 
 ## Data source
 Data is automatically retrieved when 01_load.qmd is run and retrieved from Kaggle (https://www.kaggle.com/datasets/piotrgrabo/breastcancerproteomes/)
