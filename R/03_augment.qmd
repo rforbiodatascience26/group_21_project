@@ -4,6 +4,12 @@ format: html
 editor: visual
 ---
 
+## Load packages
+
+```{r}
+library(tidyverse)
+```
+
 ## Loading output data from 02_clean
 
 ```{r, warning=FALSE}
