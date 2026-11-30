@@ -85,7 +85,7 @@ The same graph would have been obtained with the all_genes_augmented table (beca
 This distribution shows that the controls are less numerous than the other subtypes which was expected because there are only 3 controls. 
 Among the breast cancer subtypes, luminal A (23 samples) and B (24 samples) are the most represented while HER2-enriched is less represented (12 samples). This imbalance should be kept in mind for further analysis as small groups make comparisons less reliable. 
 
-### Distribution of protein expression values
+### Distribution of all protein expression values
 
 The expression values of the proteins in the final dataset are log2 ratios relative to a reference sample. 
 
@@ -168,7 +168,6 @@ The median expression level of PAM50 proteins is quite similar accross the four 
 
 Consequently we should do a heat map to see how it works for each protein of the PAM50 dataset. 
 
-
 ```{r}
 heatmap_data <- expression_PAM50 |> 
   group_by(protein, `PAM50 mRNA`) |> 
@@ -216,88 +215,4 @@ The median expression of the PAM50 proteins coming from the boxplot shows simila
 However, the heatmap suggests that proteins expression level varies regarding the different subtypes. 
 These observations will be used for further investigation (in 05_analysis.qmd), where we use k-means clustering to compare how well the PAM50 proteins and the rest of the proteome recover the known subtypes, and PCA to find the main source of variability between samples and the proteins that contribute most to it.
 
-
-
-
-
-### Remove the whole section?
-
-I think we should remove the description starting from the raw data to the cleaning step. 
-It should be in the previous files at each step. 
-This file is used to describe the final datasets!
-
-START (from here)
-
-### Descriptive statistics
-
-*\*\*Most of this should probably be deleted, and just used for the presentation. We should likely restrict this file to just describe the fully cleaned+augmented/analysis ready data.*
-
-For me we should remove the description starting from the raw data to the cleaning step. 
-It should be in the previous files at each step. 
-This file is used to describe the final datasets!
-
-#### The raw data
-
-The data consists of protein expression levels for 77 patients (+ 3 duplicates) with breast cancer, as well as 3 control samples, measured by iTRAQ MS/MS. The proteome data is accompanied by clinical data about PAM50 classified cancer subtype, survivabillity, etc.
-
-```{r}
-head(proteomes)
-```
-
-```{r}
-head(clinical)
-```
-
-A separate dataset contains the PAM50 genes used for classification of breast cancer subtypes from mRNA expression levels. The genes are annotated on isoform level, adding up to 100 unique PAM50 gene isoforms:
-
-```{r}
-head(pam50)
-```
-
-#### Cleaning
-
-3 duplicate pairs we're found to have strong correlation between protein expression levels. We therefore combined them by taking the mean of each protein expression level, bringing us down to 80 total samples.
-
-Before cleaning there was an average of 11238.78 proteins pr. sample
-
-```{r}
-# pivot longer
-proteomes_long <- proteomes |> 
-  pivot_longer(
-    cols = !c(RefSeq_accession_number, gene_symbol, gene_name),
-    names_to = "sample_id",
-    values_to = "expression_counts"
-  )
-
-# count non-NA proteins per sample
-protein_counts <- proteomes_long |>
-  group_by(sample_id) |>
-  summarise(
-    n_proteins = sum(!is.na(expression_counts)),
-    .groups = "drop"
-  )
-
-
-# Average proteins pr. sample
-protein_counts |> 
-  select(n_proteins) |> 
-  summarise(avg = mean(n_proteins))
-```
-
-```{r}
-# density plot
-ggplot(protein_counts, aes(x = n_proteins)) +
-  geom_density(fill = "blue", alpha = 0.4) +
-  labs(
-    x = "Number of proteins quantified",
-    y = "Density",
-    title = "Proteins measured per sample"
-  ) +
-  theme_minimal()
-```
-
-Filtering proteins for NA's in expression level, XX proteins were discarded. The final number of proteins in the data is XX
-
-
-STOP (to here)
 
