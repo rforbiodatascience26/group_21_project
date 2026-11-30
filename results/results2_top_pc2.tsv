@@ -1,0 +1,11 @@
+column	gene_symbol	gene_name	value
+NP_443137	FMNL2	formin-like protein 2	0.033038890845091456
+NP_004487	FOXA1	hepatocyte nuclear factor 3-alpha	-0.031673283330757536
+NP_002341	LYN	tyrosine-protein kinase Lyn isoform A	0.03146122661384535
+NP_001104567	LYN	tyrosine-protein kinase Lyn isoform B	0.03127248269887061
+NP_004488	FOXA3	hepatocyte nuclear factor 3-gamma	-0.03120917653458445
+NP_036467	MYO1F	unconventional myosin-If	0.03017987448989478
+NP_004989	MYO1E	unconventional myosin-Ie	0.030055073147274007
+NP_004694	RABEP1	rab GTPase-binding effector protein 1 isoform 1	-0.029731525730311178
+NP_002435	MSN	moesin	0.02962116517860025
+NP_001092879	EHBP1L1	EH domain-binding protein 1-like protein 1	0.029537631729098814
