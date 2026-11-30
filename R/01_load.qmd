@@ -54,7 +54,7 @@ pam50 <- read_csv(str_c("../data/_raw/",
                   show_col_types = FALSE)
 ```
 
-### Write the final dataframes as tsv files in the data folder
+### Write the final data frames as tsv files in the data folder
 
 ```{r}
 data_path = "../data/"

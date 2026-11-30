@@ -4,11 +4,9 @@ format: html
 editor: visual
 ---
 
-### Description of the final datasets (after cleaning)
+### Description of the final data sets (after cleaning)
 
 ### Load packages
-
-Load packages needed for the description of the final datasets.
 
 ```{r, message= FALSE}
 library(tidyverse)
@@ -16,47 +14,40 @@ library(tidyverse)
 
 ### Load data
 
-Load the clean data coming from the augment file.
-
 ```{r}
 data_path = "../data/"
 
-pam50_augmented <- read_tsv(str_c(data_path, "03_dat_augment_pam50_filtered.tsv"))
+pam50_augmented <- read_tsv(str_c(data_path, "03_dat_augment_pam50_filtered.tsv"),
+                            show_col_types = FALSE)
 
-all_genes_augmented <- read_tsv(str_c(data_path, "03_dat_augment_all_genes.tsv"))
+all_genes_augmented <- read_tsv(str_c(data_path, "03_dat_augment_all_genes.tsv"),
+                                show_col_types = FALSE)
 ```
 
 ### Overview of the two datasets
 
-Quick visualization of the two clean datasets we are working with.
+Quick visualization of the two clean data sets we are working with.
 
 ```{r}
 head(pam50_augmented)
 head(all_genes_augmented)
 ```
 
-We will keep those two datasets for the analysis. - pam50_augmented = expression of the PAM50 proteins only for all patients and 3 control samples - all_genes_augmented = expression of the whole proteome for all patients and 3 control samples (same number of patients but more proteins)
+We will keep those two data sets for the analysis:
 
-Both datasets have one row per sample (patients + controls) and one column per protein of interest plus the PAM50 mRNA subtype at the end (controls are labelled as "control"). Duplicate samples were merged by their mean and NA values were removed (02_clean.qmd).
+PAM50_augmented = expression of the PAM50 proteins only for all patients and 3 control samples
 
-### Missing values = I don't know if we should leave it (as already explained in the clean file just a test to show it here)
+all_genes_augmented = expression of the whole proteome for all patients and 3 control samples (same number of patients but more proteins)
 
-Check that there are no more NA as they were removed in the clean file.
-
-```{r}
-sum(is.na(pam50_augmented))
-sum(is.na(all_genes_augmented))
-```
-
-No NA found as it was expected (02_clean.qmd).
+Both data sets have one row per sample (patients + controls) and one column per protein of interest plus the PAM50 mRNA subtype label at the end (controls are labelled as "control"). Duplicate samples were merged by their mean and NA values were removed (02_clean.qmd).
 
 ### Clinical Characteristics
 
-The clinical dataset contains several variables per patient such as Gender, ER, PR and HER2 status. The 3 control samples have no clinical data, they were removed because of the missing values (cleaned.qmd). As a result, only the PAM50 mRNA subtype is retained because it is the variable of interest in our study.
+The clinical data set contains several variables per patient such as Gender, ER, PR and HER2 status. The 3 control samples have no clinical data, they were removed because of the missing values (02_clean.qmd). As a result, only the PAM50 mRNA subtype is retained because it is the variable of interest in our study.
 
 ### PAM 50 proteins present in the dataset
 
-The number of PAM50 proteins present in the dataset corresponds at the number of columns minus 2 (because we need to remove: patient_id and PAM50 mRNA)
+The number of PAM50 proteins present in the data set corresponds at the number of columns minus 2 (because we need to remove: patient_id and PAM50 mRNA)
 
 ```{r}
 nb_pam50 <- ncol(pam50_augmented) - 2
@@ -73,8 +64,8 @@ Our study focuses on how well PAM50 classification agrees with protein expressio
 subtypes <- ggplot(data = pam50_augmented, 
                    mapping = aes(x = `PAM50 mRNA`)) + 
   geom_bar() + 
-  labs( x = "PAM50 subtype",
-        y = "Number of samples") + 
+  labs(x = "PAM50 subtype",
+       y = "Number of samples") + 
   theme_minimal()
 
 subtypes
@@ -86,7 +77,7 @@ This distribution shows that the controls are less numerous than the other subty
 
 ### Distribution of all protein expression values
 
-The expression values of the proteins in the final dataset are log2 ratios relative to a reference sample.
+The expression values of the proteins in the final data set are log2 ratios relative to a reference sample.
 
 First, we need to put all the proteins into the same column and all the log2 ratio in another column so we can then plot their distribution.
 
@@ -165,9 +156,9 @@ level_expression_subtype <- ggplot(expression_PAM50,
 level_expression_subtype
 ```
 
-The median expression level of PAM50 proteins is quite similar accross the four breast cancer subtypes. However, this does not mean that individually some of the PAM50 proteins are not more expressed in some subtypes than other.
+The median expression level of PAM50 proteins is quite similar across the four breast cancer subtypes. However, this does not mean that individually some of the PAM50 proteins are not more expressed in some subtypes than other.
 
-Consequently we should do a heat map to see how it works for each protein of the PAM50 dataset.
+Consequently we should do a heat map to see how it works for each protein of the PAM50 data set.
 
 ```{r}
 heatmap_data <- expression_PAM50 |> 
@@ -192,8 +183,8 @@ heatmap_pam50 <- ggplot(heatmap_data,
 heatmap_pam50
 ```
 
-Indeed, the heatmap shows the "hidden" informations of the boxplot: individual PAM50 proteins clearly differ between the different subtypes. Some proteins have a much lower expression in some subtypes than others. Luminal A and B have pretty similar profile as they are really close.
+Indeed, the heat map shows the "hidden" information of the box plot: individual PAM50 proteins clearly differ between the different subtypes. Some proteins have a much lower expression in some subtypes than others. Luminal A and B have pretty similar profile as they are really close.
 
 ### Summary
 
-These two datasets are used to see if the PAM50 proteins are accurate to determine the breast cancer subtypes. The final datasets contain 80 samples (77 patients and 3 controls) with 26 PAM50 proteins in the pam50_augmented table. The subtypes are unbalanced (HER2-enriched is a smaller group) which make the results less reliable. The median expression of the PAM50 proteins coming from the boxplot shows similarity between the subtypes. However, the heatmap suggests that proteins expression level varies regarding the different subtypes. These observations will be used for further investigation (in 05_analysis.qmd), where we use k-means clustering to compare how well the PAM50 proteins and the rest of the proteome recover the known subtypes, and PCA to find the main source of variability between samples and the proteins that contribute most to it.
+These two data sets are used to see if the PAM50 proteins are accurate to determine the breast cancer subtypes. The final data sets contain 80 samples (77 patients and 3 controls) with 26 PAM50 proteins in the pam50_augmented table. The subtypes are unbalanced (HER2-enriched is a smaller group) which make the results less reliable. The median expression of the PAM50 proteins coming from the box plot shows similarity between the subtypes. However, the heat map suggests that proteins expression level varies regarding the different subtypes. These observations will be used for further investigation (in 05_analysis_1.qmd), where we use k-means clustering to compare how well the PAM50 proteins and the rest of the proteome recover the known subtypes, and PCA to find the main source of variability between samples and the proteins that contribute most to it.
