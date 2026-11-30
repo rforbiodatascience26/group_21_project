@@ -6,7 +6,7 @@ editor: visual
 
 ### Load packages
 
-```{r}
+```{r, message=FALSE}
 library(tidyverse)
 ```
 

@@ -54,6 +54,10 @@ correlation_matrix <- sample_cols |>
 
 
 correlation_matrix
+# Saving the correlation for the presentaion
+results_path <- "../results/"
+write_rds(correlation_matrix,
+          file = str_c(results_path, "02_duplicates_correlation_matrix.rds"))
 ```
 
 The duplicates are located by first 7 characters of each patient. Here we find that the duplicates A0-A12D, C8-A131 and A0-A12B are all positively correlated pairwise, so we decide to merge them.
